@@ -1,20 +1,25 @@
 [
   {
-    "published": false,
-    "title": "Conference Name",
-    "date": "2026-06-01",
-    "location": "City, Country",
-    "caption": "Write your conference experience here.",
+    "published": true,
+    "title": "CVPR 2026",
+    "date": "2026-06-03",
+    "location": "Denver, Colorado, USA",
+    "caption": "Moments from CVPR 2026 in Denver, Colorado. An incredible experience sharing our research on ICR-Drive, connecting with fellow researchers, and exploring recent advances in computer vision and artificial intelligence.",
     "images": [
       {
-        "src": "../images/gallery/conference-2026/photo1.jpg",
-        "alt": "Describe the first photograph",
-        "caption": "Optional caption for the first photograph."
+        "src": "../images/gallery/cvpr2026/IMG_8258.jpg",
+        "alt": "CVPR 2026 photograph 1",
+        "caption": ""
       },
       {
-        "src": "../images/gallery/conference-2026/photo2.jpg",
-        "alt": "Describe the second photograph",
-        "caption": "Optional caption for the second photograph."
+        "src": "../images/gallery/cvpr2026/IMG_8314.jpg",
+        "alt": "CVPR 2026 photograph 2",
+        "caption": ""
+      },
+      {
+        "src": "../images/gallery/cvpr2026/IMG_8504.jpg",
+        "alt": "CVPR 2026 photograph 3",
+        "caption": ""
       }
     ]
   }
