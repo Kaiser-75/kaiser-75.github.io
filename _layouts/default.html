@@ -100,11 +100,14 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 8px;
-      margin: 16px auto 10px;
-      color: #666;
-      font-family: 'Lato', Verdana, Helvetica, sans-serif;
-      font-size: 12px;
+      margin: 20px auto 12px;
+      text-align: center;
+    }
+
+    .footer-credit {
+      text-align: center;
+      font-size: small;
+      margin: 10px 0 20px;
     }
 
   </style>
@@ -600,7 +603,6 @@
         </table>
 
         <br>
-        <br>
 
         <table
           style="
@@ -616,16 +618,16 @@
 
             <td style="padding:0px">
 
-              <br>
-
-              {% if site.unique_visitor_counter_embed %}
               <div class="visitor-counter">
-                <span>Unique Visitors:</span>
-                {{ site.unique_visitor_counter_embed }}
-              </div>
-              {% endif %}
 
-              <p style="text-align:center;font-size:small;">
+                <script
+                  src="https://cdn.provesrc.com/counter.js"
+                  data-c="eyJzIjoibGVkIiwibSI6InRvdGFsIiwiZCI6NiwieiI6MSwicSI6MywiZiI6ImZhZmFmYSIsImIiOiIwMDAwMDAiLCJyIjozMCwibCI6InZpc2l0b3JzIiwiayI6Ijg1ZGUxOGI2OGZhODY2YzkifQ==">
+                </script>
+
+              </div>
+
+              <p class="footer-credit">
 
                 Source code from
 
