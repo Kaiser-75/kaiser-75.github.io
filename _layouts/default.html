@@ -2,8 +2,8 @@
 <html lang="en">
 
 <head>
-  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=UA-254675481-1"></script>
+
   <script>
     window.dataLayer = window.dataLayer || [];
 
@@ -37,9 +37,25 @@
 
   <style>
 
-    /* =========================
-       Publication formatting
-       ========================= */
+    .profile-photo {
+      width: 100%;
+      max-width: 220px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 30%;
+      transform: scale(1.4);
+      transform-origin: 50% 30%;
+      display: block;
+    }
 
     .paper-title {
       display: block;
@@ -84,7 +100,6 @@
 
 </head>
 
-
 <body>
 
   <table
@@ -101,11 +116,6 @@
     <tr style="padding:0px">
 
       <td style="padding:0px">
-
-
-        <!-- ===================================================== -->
-        <!-- ABOUT                                                 -->
-        <!-- ===================================================== -->
 
         <table
           style="
@@ -125,32 +135,29 @@
                 Kaiser Hamid
               </h1>
 
+              <p>
+                I am a Ph.D. student at
+                <a href="https://www.ttu.edu/">
+                  Texas Tech University
+                </a>
+                and a Graduate Research Assistant in the
+                <a href="https://www.hiacelab.com/">
+                  Human-in-the-loop Advanced Cognitive Engineering (HiACE) Lab
+                </a>,
+                advised by
+                <a href="https://scholar.google.com/citations?user=w6e-GSgAAAAJ&amp;hl=zh-TW">
+                  Dr. Nade Liang
+                </a>.
 
-<p>
-  I am a Ph.D. student at
-  <a href="https://www.ttu.edu/">
-    Texas Tech University
-  </a>
-  and a Graduate Research Assistant in the
-  <a href="https://www.hiacelab.com/">
-    Human-in-the-loop Advanced Cognitive Engineering (HiACE) Lab
-  </a>,
-  advised by
-  <a href="https://scholar.google.com/citations?user=w6e-GSgAAAAJ&amp;hl=zh-TW">
-    Dr. Nade Liang
-  </a>.
-
-  I also collaborate with
-  <a href="https://scholar.google.com/citations?user=sY5ufd8AAAAJ&amp;hl=en">
-    Dr. Hamed Sari-Sarraf
-  </a>
-  and
-  <a href="https://mostafij-rahman.github.io/">
-    Dr. Md Mostafijur Rahman
-  </a>.
-</p>
-
-
+                I also collaborate with
+                <a href="https://scholar.google.com/citations?user=sY5ufd8AAAAJ&amp;hl=en">
+                  Dr. Hamed Sari-Sarraf
+                </a>
+                and
+                <a href="https://mostafij-rahman.github.io/">
+                  Dr. Md Mostafijur Rahman
+                </a>.
+              </p>
 
               <p>
                 I am also pursuing an M.S. in Electrical &amp; Computer Engineering
@@ -162,12 +169,10 @@
                 </a>.
               </p>
 
-
               <p style="color:red;">
                 I am open to research collaborations and internship opportunities.
                 If you find me a good fit, feel free to reach out!
               </p>
-
 
               <p style="text-align:center">
 
@@ -221,25 +226,21 @@
 
             </td>
 
+            <td style="padding:2.5%;width:20%;vertical-align:middle">
 
-            <td style="padding:2.5%;width:20%;max-width:20%">
+              <div class="profile-photo">
 
-              <img
-                style="width:100%;max-width:100%"
-                alt="Kaiser Hamid profile photo"
-                src="images/IMG_8096.jpeg">
+                <img
+                  alt="Kaiser Hamid profile photo"
+                  src="images/IMG_8096.jpeg">
+
+              </div>
 
             </td>
 
           </tr>
 
         </table>
-
-
-
-        <!-- ===================================================== -->
-        <!-- RESEARCH                                              -->
-        <!-- ===================================================== -->
 
         <table
           style="
@@ -260,7 +261,9 @@
               </h2>
 
               <p>
-                My research spans video understanding and autonomous driving, with a focus on Video-LLMs, vision-language-action models, and world-action models.
+                My research spans video understanding and autonomous driving,
+                with a focus on Video-LLMs, vision-language-action models,
+                and world-action models.
               </p>
 
             </td>
@@ -268,12 +271,6 @@
           </tr>
 
         </table>
-
-
-
-        <!-- ===================================================== -->
-        <!-- RESEARCH PROJECTS                                     -->
-        <!-- ===================================================== -->
 
         <table
           style="
@@ -285,16 +282,11 @@
             margin-left:auto;
           ">
 
-
           {% for post in site.posts %}
 
           {% if post.categories contains 'research' %}
 
-
           <tr>
-
-
-            <!-- IMAGE -->
 
             <td
               style="
@@ -315,10 +307,6 @@
 
             </td>
 
-
-
-            <!-- PROJECT INFORMATION -->
-
             <td
               style="
                 padding:1.2%;
@@ -326,22 +314,13 @@
                 vertical-align:middle;
               ">
 
-
-              <!-- TITLE -->
-
               <div class="paper-title">
                 {{ post.title }}
               </div>
 
-
-              <!-- AUTHORS -->
-
               <div class="paper-authors">
                 {{ post.authors }}
               </div>
-
-
-              <!-- VENUE -->
 
               {% if post.venue %}
 
@@ -351,16 +330,11 @@
 
               {% endif %}
 
-
-
-              <!-- LINKS -->
-
               <div class="paper-links">
 
                 {% if post.arxiv %}
                 <a href="{{ post.arxiv }}">paper</a>
                 {% endif %}
-
 
                 {% if post.video %}
 
@@ -372,7 +346,6 @@
 
                 {% endif %}
 
-
                 {% if post.code %}
 
                   {% if post.arxiv or post.video %}
@@ -382,7 +355,6 @@
                 <a href="{{ post.code }}">code</a>
 
                 {% endif %}
-
 
                 {% if post.website %}
 
@@ -394,7 +366,6 @@
 
                 {% endif %}
 
-
                 {% if post.poster %}
 
                   {% if post.arxiv or post.video or post.code or post.website %}
@@ -405,7 +376,6 @@
 
                 {% endif %}
 
-
                 {% if post.models %}
 
                   {% if post.arxiv or post.video or post.code or post.website or post.poster %}
@@ -415,7 +385,6 @@
                 <a href="{{ post.models }}">models</a>
 
                 {% endif %}
-
 
                 {% if post.thread %}
 
@@ -429,10 +398,6 @@
 
               </div>
 
-
-
-              <!-- DESCRIPTION -->
-
               {% if post.excerpt %}
 
               <div class="paper-excerpt">
@@ -441,24 +406,15 @@
 
               {% endif %}
 
-
             </td>
 
           </tr>
-
 
           {% endif %}
 
           {% endfor %}
 
-
         </table>
-
-
-
-        <!-- ===================================================== -->
-        <!-- PRESENTATIONS                                         -->
-        <!-- ===================================================== -->
 
         <table
           style="
@@ -484,12 +440,6 @@
 
         </table>
 
-
-
-        <!-- ===================================================== -->
-        <!-- PRESENTATION ENTRIES                                  -->
-        <!-- ===================================================== -->
-
         <table
           style="
             width:100%;
@@ -500,16 +450,11 @@
             margin-left:auto;
           ">
 
-
           {% for post in site.posts %}
 
           {% if post.categories contains 'presentation' %}
 
-
           <tr>
-
-
-            <!-- IMAGE -->
 
             <td
               style="
@@ -530,10 +475,6 @@
 
             </td>
 
-
-
-            <!-- PRESENTATION INFORMATION -->
-
             <td
               style="
                 padding:1.2%;
@@ -541,22 +482,13 @@
                 vertical-align:middle;
               ">
 
-
-              <!-- TITLE -->
-
               <div class="paper-title">
                 {{ post.title }}
               </div>
 
-
-              <!-- AUTHORS -->
-
               <div class="paper-authors">
                 {{ post.authors }}
               </div>
-
-
-              <!-- VENUE -->
 
               {% if post.venue %}
 
@@ -566,17 +498,11 @@
 
               {% endif %}
 
-
-
-              <!-- PRESENTATION LINKS -->
-
               <div class="paper-links">
-
 
                 {% if post.poster %}
                 <a href="{{ post.poster }}">poster</a>
                 {% endif %}
-
 
                 {% if post.slides %}
 
@@ -588,7 +514,6 @@
 
                 {% endif %}
 
-
                 {% if post.video %}
 
                   {% if post.poster or post.slides %}
@@ -598,7 +523,6 @@
                 <a href="{{ post.video }}">video</a>
 
                 {% endif %}
-
 
                 {% if post.website %}
 
@@ -610,12 +534,7 @@
 
                 {% endif %}
 
-
               </div>
-
-
-
-              <!-- DESCRIPTION -->
 
               {% if post.excerpt %}
 
@@ -625,24 +544,15 @@
 
               {% endif %}
 
-
             </td>
 
           </tr>
-
 
           {% endif %}
 
           {% endfor %}
 
-
         </table>
-
-
-
-        <!-- ===================================================== -->
-        <!-- PROFESSIONAL SERVICE                                  -->
-        <!-- ===================================================== -->
 
         <table
           style="
@@ -658,23 +568,19 @@
 
             <td style="padding:2.5%;width:100%;vertical-align:middle">
 
-
               <h2>
                 Professional Service
               </h2>
-
 
               <p>
                 <b>Journal Review:</b>
                 IEEE Transactions on Automation Science and Engineering (T-ASE)
               </p>
 
-
               <p>
                 <b>Conference Review:</b>
                 HFES, TRB, WACV, CVPR.
               </p>
-
 
             </td>
 
@@ -682,15 +588,8 @@
 
         </table>
 
-
-
-        <!-- ===================================================== -->
-        <!-- FOOTER                                                -->
-        <!-- ===================================================== -->
-
         <br>
         <br>
-
 
         <table
           style="
@@ -725,7 +624,6 @@
           </tr>
 
         </table>
-
 
       </td>
 
