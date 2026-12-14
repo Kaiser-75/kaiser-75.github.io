@@ -1,0 +1,66 @@
+:root {
+  color-scheme: light;
+  font-family: Lato, Arial, sans-serif;
+  color: #222;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid #1772d0; outline-offset: 3px; }
+a { color: #1772d0; text-decoration: none; }
+a:hover { color: #f09228; }
+.gallery-page { max-width: 800px; margin: 0 auto; padding: 24px 20px 64px; }
+.navigation { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
+.page-header { text-align: center; padding: 34px 0 28px; margin-bottom: 28px; border-bottom: 1px solid #e7e7e7; }
+.page-header h1 { font-size: 32px; font-weight: 400; margin: 0 0 8px; }
+.page-header p { color: #666; font-size: 15px; margin: 0; }
+#status, .noscript { text-align: center; color: #666; }
+.feed { display: grid; gap: 28px; max-width: 650px; margin: 0 auto; }
+.post { border: 1px solid #e3e3e3; border-radius: 8px; overflow: hidden; }
+.post-header { padding: 16px 18px; }
+.post-header h2 { font-size: 18px; line-height: 1.35; margin: 0 0 4px; }
+.post-meta { margin: 0; font-size: 13px; color: #666; }
+.photo-area { position: relative; background: #f6f6f6; }
+.photo-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.photo-track::-webkit-scrollbar { display: none; }
+.photo { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; margin: 0; }
+.photo-button { display: block; width: 100%; border: 0; padding: 0; background: #f6f6f6; cursor: zoom-in; }
+.photo-button img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.photo-button:focus-visible { outline-offset: -4px; }
+.arrow, .photo-count { position: absolute; z-index: 1; color: #fff; background: rgba(0,0,0,.68); }
+.arrow { width: 40px; height: 40px; border: 0; border-radius: 50%; font-size: 30px; line-height: 1; top: 50%; transform: translateY(-50%); }
+.arrow[disabled] { display: none; }
+.arrow-prev { left: 12px; }
+.arrow-next { right: 12px; }
+.photo-count { top: 12px; right: 12px; border-radius: 20px; padding: 4px 10px; font-size: 12px; pointer-events: none; }
+.post-body { padding: 14px 18px 18px; }
+.dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; margin: -4px 0 8px; }
+.dot { width: 24px; height: 24px; display: grid; place-items: center; background: transparent; border: 0; padding: 0; border-radius: 50%; }
+.dot::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #aaa; }
+.dot[aria-current="true"]::before { background: #1772d0; }
+.photo-caption { color: #666; font-size: 13px; margin: 0 0 10px; }
+.post-caption { font-size: 15px; margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.viewer { border: 0; padding: 12px; border-radius: 8px; max-width: min(1100px, 96vw); width: 96vw; max-height: 95dvh; background: #151515; color: white; }
+.viewer::backdrop { background: rgba(0,0,0,.85); }
+.viewer-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 10px; }
+.viewer-toolbar button, .viewer-arrow { background: transparent; color: white; border: 0; font-size: 34px; line-height: 1; min-width: 44px; min-height: 44px; }
+.viewer-media { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; }
+.viewer-media img { width: 100%; max-height: 72dvh; object-fit: contain; }
+.viewer-arrow:disabled { visibility: hidden; }
+#viewer-caption { text-align: center; margin: 10px 0 0; font-size: 14px; }
+[hidden] { display: none !important; }
+@media (max-width: 520px) {
+  .gallery-page { padding: 18px 12px 40px; }
+  .page-header { padding: 24px 0 20px; margin-bottom: 20px; }
+  .post-header, .post-body { padding-left: 14px; padding-right: 14px; }
+  .arrow { width: 34px; height: 34px; }
+  .viewer { padding: 6px; }
+  .viewer-media { grid-template-columns: 32px minmax(0, 1fr) 32px; }
+  .viewer-arrow { min-width: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}

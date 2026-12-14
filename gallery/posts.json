@@ -1,0 +1,21 @@
+[
+  {
+    "published": false,
+    "title": "Conference Name",
+    "date": "2026-06-01",
+    "location": "City, Country",
+    "caption": "Write your conference experience here.",
+    "images": [
+      {
+        "src": "../images/gallery/conference-2026/photo1.jpg",
+        "alt": "Describe the first photograph",
+        "caption": "Optional caption for the first photograph."
+      },
+      {
+        "src": "../images/gallery/conference-2026/photo2.jpg",
+        "alt": "Describe the second photograph",
+        "caption": "Optional caption for the second photograph."
+      }
+    ]
+  }
+]

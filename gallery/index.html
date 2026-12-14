@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conferences, presentations, and academic moments from Kaiser Hamid.">
+  <title>Gallery | Kaiser Hamid</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
+  <link rel="stylesheet" href="gallery.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <main class="gallery-page">
+    <nav class="navigation" aria-label="Page navigation">
+      <a href="../">&larr; Home</a>
+      <a href="../">Kaiser Hamid</a>
+    </nav>
+    <header class="page-header">
+      <h1>Gallery</h1>
+      <p>Conferences, research presentations, and moments from my academic journey.</p>
+    </header>
+    <p id="status" role="status">Loading photos...</p>
+    <section id="feed" class="feed" aria-label="Gallery posts"></section>
+  </main>
+  <dialog id="viewer" class="viewer" aria-label="Full-size photograph">
+    <div class="viewer-toolbar">
+      <span id="viewer-count" aria-live="polite"></span>
+      <button id="viewer-close" type="button" aria-label="Close photograph">&times;</button>
+    </div>
+    <div class="viewer-media">
+      <button id="viewer-prev" class="viewer-arrow" type="button" aria-label="Previous photograph">&#8249;</button>
+      <img id="viewer-image" alt="">
+      <button id="viewer-next" class="viewer-arrow" type="button" aria-label="Next photograph">&#8250;</button>
+    </div>
+    <p id="viewer-caption"></p>
+  </dialog>
+  <noscript><p class="noscript">Enable JavaScript to view the gallery.</p></noscript>
+</body>
+</html>
