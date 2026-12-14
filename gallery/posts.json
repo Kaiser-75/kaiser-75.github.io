@@ -3,22 +3,94 @@
     "published": true,
     "title": "CVPR 2026",
     "date": "2026-06-03",
-    "location": "Denver, Colorado, USA",
-    "caption": "Moments from CVPR 2026 in Denver, Colorado. An incredible experience sharing our research on ICR-Drive, connecting with fellow researchers, and exploring recent advances in computer vision and artificial intelligence.",
+    "location": "Colorado Convention Center, Denver, Colorado, USA",
+    "caption": "Excited to share our work, ICR-Drive, at CVPR 2026! A special milestone in my research journey and a wonderful experience meeting the computer vision community.",
     "images": [
       {
         "src": "../images/gallery/cvpr2026/IMG_8258.jpg",
-        "alt": "CVPR 2026 photograph 1",
+        "alt": "CVPR 2026 conference photograph",
         "caption": ""
       },
       {
         "src": "../images/gallery/cvpr2026/IMG_8314.jpg",
-        "alt": "CVPR 2026 photograph 2",
+        "alt": "CVPR 2026 conference photograph",
         "caption": ""
       },
       {
         "src": "../images/gallery/cvpr2026/IMG_8504.jpg",
-        "alt": "CVPR 2026 photograph 3",
+        "alt": "CVPR 2026 conference photograph",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "published": true,
+    "title": "TRB 2026",
+    "date": "2026-01-11",
+    "location": "Walter E. Washington Convention Center, Washington, D.C., USA",
+    "caption": "Presented our research on driver visual attention modeling at the 105th TRB Annual Meeting. Great discussions and moments with fellow researchers.",
+    "images": [
+      {
+        "src": "../images/gallery/trb2026/IMG_0982.jpg",
+        "alt": "Research poster at TRB 2026",
+        "caption": "Our poster presentation."
+      },
+      {
+        "src": "../images/gallery/trb2026/IMG_5898.jpg",
+        "alt": "Group photograph at the TRB poster session",
+        "caption": "With fellow researchers."
+      },
+      {
+        "src": "../images/gallery/trb2026/IMG_5911.jpg",
+        "alt": "TRB conference signage",
+        "caption": "At TRB 2026."
+      }
+    ]
+  },
+  {
+    "published": true,
+    "title": "HFES 2025 (ASPIRE)",
+    "date": "2025-10-13",
+    "location": "Hyatt Regency Chicago, Chicago, Illinois, USA",
+    "caption": "Presented our work on evaluating takeover maneuver quality at ASPIRE 2025. Enjoyed the research discussions and time with colleagues.",
+    "images": [
+      {
+        "src": "../images/gallery/hfes2025/IMG_3032.jpg",
+        "alt": "Group photograph at ASPIRE 2025",
+        "caption": "At ASPIRE 2025."
+      },
+      {
+        "src": "../images/gallery/hfes2025/IMG_3033.JPG",
+        "alt": "Group dinner during ASPIRE 2025",
+        "caption": "Dinner with colleagues."
+      },
+      {
+        "src": "../images/gallery/hfes2025/IMG_4700.jpg",
+        "alt": "HFES 2025 conference photograph",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "published": true,
+    "title": "TRB 2025",
+    "date": "2025-01-05",
+    "location": "Walter E. Washington Convention Center, Washington, D.C., USA",
+    "caption": "Presented our research on the potential of Google Location History (GLH) data for travel behavior research in developing countries at the 104th TRB Annual Meeting in Washington, D.C.",
+    "images": [
+      {
+        "src": "../images/gallery/trb2025/IMG_9002.jpg",
+        "alt": "TRB 2025 conference photograph",
+        "caption": ""
+      },
+      {
+        "src": "../images/gallery/trb2025/IMG_9081.jpg",
+        "alt": "TRB 2025 conference photograph",
+        "caption": ""
+      },
+      {
+        "src": "../images/gallery/trb2025/IMG_9087.jpg",
+        "alt": "TRB 2025 conference photograph",
         "caption": ""
       }
     ]
