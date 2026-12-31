@@ -1,0 +1,85 @@
+:root {
+  font: 16px/1.45 Lato, Arial, sans-serif;
+  color: #17191d;
+  background: #fff;
+  --link: #176bbd;
+  --muted: #596370;
+  --line: #dfe4e9;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid #3189dd; outline-offset: 3px; }
+main { max-width: 900px; margin: auto; padding: 26px 24px 64px; }
+.home { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; }
+.home span { font-size: 20px; }
+.page-header, .event-header, #years, .toolbar, .details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.page-header { margin: 24px 0 0; border-bottom: 1px solid #c9d2dc; align-items: end; }
+h1 { font-size: 34px; font-weight: 400; line-height: 1.2; padding-bottom: 12px; }
+#years { gap: 18px; }
+#years button { color: var(--muted); padding: 10px 2px; min-height: 44px; font-size: 15px; border-bottom: 2px solid transparent; }
+#years button[aria-pressed=true] { color: var(--link); border-color: currentColor; font-weight: 700; }
+#years button:hover { color: var(--link); }
+#status:not(:empty) { margin-top: 24px; }
+article { padding: 24px 0 28px; }
+article + article { border-top: 1px solid var(--line); }
+.event-header { align-items: baseline; margin-bottom: 12px; }
+h2 { font-size: 21px; line-height: 1.25; }
+.meta { color: var(--muted); font-size: 14px; }
+.photos { display: flex; gap: 8px; }
+.photo { flex: var(--ratio) 1 0; min-width: 0; cursor: zoom-in; border-radius: 5px; background: #eef1f4; overflow: hidden; }
+.photo img { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); object-fit: contain; }
+.photo:focus-visible { outline-offset: -3px; }
+.photo:hover img { filter: brightness(.94); }
+.story { font-size: 15px; line-height: 1.5; color: #39414a; margin-top: 12px; white-space: pre-line; }
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  padding: 0; border: none; color: white; background: transparent;
+  width: min(1200px, 96vw); max-width: none; max-height: 100dvh;
+}
+dialog::backdrop { background: #0c1016; }
+.toolbar, .details { padding: 10px 12px; }
+#count { margin-left: auto; font-size: 14px; font-variant-numeric: tabular-nums; }
+dialog button { font: 32px/1 Arial,sans-serif; width: 44px; height: 44px; border-radius: 50%; }
+dialog button:hover { background: #ffffff24; }
+.stage { display: grid; grid-template-columns: 52px 1fr 52px; place-items: center; touch-action: pan-y pinch-zoom; }
+#large { display: block; width: 100%; min-width: 0; height: min(72dvh, 900px); object-fit: contain; }
+.stage button { font-size: 42px; }
+.details { font-size: 15px; }
+#place { color: #c1cad5; font-size: 13px; margin-top: 2px; }
+#original { color: #a8d7ff; white-space: nowrap; }
+@media (min-width: 701px) {
+  .photos { flex-wrap: wrap; }
+  .photo { flex-basis: calc(var(--ratio) * 18%); max-width: calc(var(--ratio) * 360px); }
+}
+@media (max-width: 700px) {
+  main { padding: 16px 16px 40px; }
+  .page-header { margin-top: 14px; }
+  h1 { font-size: 29px; }
+  #years { gap: 10px; }
+  article { padding: 20px 0; }
+  h2 { font-size: 19px; }
+  .event-header { flex-wrap: wrap; gap: 3px 10px; }
+  .meta { font-size: 13px; }
+  .photos { overflow-x: auto; scroll-snap-type: x proximity; gap: 6px; padding-bottom: 5px; scrollbar-width: thin; scrollbar-color: #bac5d0 transparent; }
+  .photo { flex: none; height: min(58vw, 268px); aspect-ratio: var(--ratio); scroll-snap-align: start; }
+  .photo img { height: 100%; }
+  .story { margin-top: 6px; }
+  dialog { width: 100vw; }
+  .stage { grid-template-columns: 1fr 1fr; gap: 8px 32px; }
+  .stage button { grid-row: 2; background: #ffffff18; }
+  #prev { justify-self: end; }
+  #next { justify-self: start; }
+  #large { grid-row: 1; grid-column: 1 / -1; height: auto; max-height: 60dvh; }
+}
+@media (max-height: 520px) {
+  .toolbar, .details { padding-block: 3px; }
+  #large { height: 60dvh; }
+}

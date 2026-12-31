@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Kaiser Hamid">
+  <meta name="description" content="Conferences, presentations, and academic moments from Kaiser Hamid.">
+  <title>Gallery | Kaiser Hamid</title>
+  <link rel="icon" href="../favicon.ico?v=globe-1" type="image/x-icon">
+  <link rel="icon" href="../globe.svg?v=1" type="image/svg+xml" sizes="any">
+  <link rel="canonical" href="https://kaiser-75.github.io/gallery/">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
+  <link rel="stylesheet" href="gallery.css?v=albums">
+  <script src="gallery.js?v=albums" defer></script>
+</head>
+<body>
+  <main>
+    <a class="home" href="../"><span aria-hidden="true">←</span> Kaiser Hamid</a>
+    <header class="page-header">
+      <h1>Gallery</h1>
+      <div id="years" role="group" aria-label="Filter by year"></div>
+    </header>
+    <p id="status" role="status"></p>
+    <section id="feed" aria-label="Conference photographs"></section>
+    <noscript><p>Enable JavaScript to view the gallery.</p></noscript>
+  </main>
+  <dialog id="viewer" aria-labelledby="event-title">
+    <div class="toolbar">
+      <strong id="event-title"></strong>
+      <span id="count"></span>
+      <button id="close" type="button" aria-label="Close photograph" autofocus>×</button>
+    </div>
+    <div class="stage">
+      <button id="prev" type="button" aria-label="Previous photograph">‹</button>
+      <img id="large" alt="">
+      <button id="next" type="button" aria-label="Next photograph">›</button>
+    </div>
+    <div class="details">
+      <div aria-live="polite" aria-atomic="true">
+        <div id="caption"></div>
+        <div id="place"></div>
+      </div>
+      <a id="original" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a>
+    </div>
+  </dialog>
+</body>
+</html>

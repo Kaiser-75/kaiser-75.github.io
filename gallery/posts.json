@@ -1,0 +1,138 @@
+[
+  {
+    "published": true,
+    "title": "CVPR 2026",
+    "date": "2026-06-03",
+    "location": "Colorado Convention Center, Denver, Colorado, USA",
+    "caption": "Excited to share our work, ICR-Drive, at CVPR 2026! A special milestone in my research journey and a wonderful experience meeting the computer vision community.",
+    "images": [
+      {
+        "src": "../images/gallery/cvpr2026/IMG_8258.jpg",
+        "alt": "Two presenters beside the ICR-Drive poster at CVPR",
+        "caption": "",
+        "preview": "IMG_8258.webp",
+        "width": 4284,
+        "height": 5712
+      },
+      {
+        "src": "../images/gallery/cvpr2026/IMG_8504.jpg",
+        "alt": "Kaiser beside the large CVPR sign in Denver",
+        "caption": "",
+        "preview": "IMG_8504.webp",
+        "width": 5254,
+        "height": 3777
+      },
+      {
+        "src": "../images/gallery/cvpr2026/IMG_8314.jpg",
+        "alt": "A selfie in the CVPR conference hall",
+        "caption": "",
+        "preview": "IMG_8314.webp",
+        "width": 3024,
+        "height": 4032
+      }
+    ],
+    "city": "Denver, CO"
+  },
+  {
+    "published": true,
+    "title": "TRB 2026",
+    "date": "2026-01-11",
+    "location": "Walter E. Washington Convention Center, Washington, D.C., USA",
+    "caption": "Presented our research on driver visual attention modeling at the 105th TRB Annual Meeting. Great discussions and moments with fellow researchers.",
+    "images": [
+      {
+        "src": "../images/gallery/trb2026/IMG_0982.jpg",
+        "alt": "Two researchers presenting their driver attention poster at TRB",
+        "caption": "Our poster presentation.",
+        "preview": "IMG_0982.webp",
+        "width": 5712,
+        "height": 4284
+      },
+      {
+        "src": "../images/gallery/trb2026/IMG_5911.jpg",
+        "alt": "Kaiser standing inside the TRB display at the convention center",
+        "caption": "At TRB 2026.",
+        "preview": "IMG_5911.webp",
+        "width": 5712,
+        "height": 4284
+      },
+      {
+        "src": "../images/gallery/trb2026/IMG_5898.jpg",
+        "alt": "Four researchers gathered at the TRB poster session",
+        "caption": "With fellow researchers.",
+        "preview": "IMG_5898.webp",
+        "width": 5712,
+        "height": 4284
+      }
+    ],
+    "city": "Washington, D.C."
+  },
+  {
+    "published": true,
+    "title": "HFES 2025 (ASPIRE)",
+    "date": "2025-10-13",
+    "location": "Hyatt Regency Chicago, Chicago, Illinois, USA",
+    "caption": "Presented our work on evaluating takeover maneuver quality at ASPIRE 2025. Enjoyed the research discussions and time with colleagues.",
+    "images": [
+      {
+        "src": "../images/gallery/hfes2025/IMG_4700.jpg",
+        "alt": "Kaiser presenting at the lectern at ASPIRE",
+        "caption": "",
+        "preview": "IMG_4700.webp",
+        "width": 3024,
+        "height": 4032
+      },
+      {
+        "src": "../images/gallery/hfes2025/IMG_3033.JPG",
+        "alt": "Dinner with colleagues around a long table in Chicago",
+        "caption": "Dinner with colleagues.",
+        "preview": "IMG_3033.webp",
+        "width": 4032,
+        "height": 3024
+      },
+      {
+        "src": "../images/gallery/hfes2025/IMG_3032.jpg",
+        "alt": "Three colleagues in front of the ASPIRE meeting program",
+        "caption": "At ASPIRE 2025.",
+        "preview": "IMG_3032.webp",
+        "width": 2074,
+        "height": 2245
+      }
+    ],
+    "city": "Chicago, IL"
+  },
+  {
+    "published": true,
+    "title": "TRB 2025",
+    "date": "2025-01-05",
+    "location": "Walter E. Washington Convention Center, Washington, D.C., USA",
+    "caption": "Presented our research on the potential of Google Location History (GLH) data for travel behavior research in developing countries at the 104th TRB Annual Meeting in Washington, D.C.",
+    "images": [
+      {
+        "src": "../images/gallery/trb2025/IMG_9002.jpg",
+        "alt": "Kaiser in front of the TRB sign in Washington, D.C.",
+        "caption": "",
+        "preview": "IMG_9002.webp",
+        "width": 5276,
+        "height": 3830
+      },
+      {
+        "src": "../images/gallery/trb2025/IMG_9087.jpg",
+        "alt": "A selfie with a colleague at the TRB poster session",
+        "caption": "",
+        "preview": "IMG_9087.webp",
+        "width": 2316,
+        "height": 3088
+      },
+      {
+        "src": "../images/gallery/trb2025/IMG_9081.jpg",
+        "alt": "Kaiser presenting the Google Location History poster",
+        "caption": "",
+        "preview": "IMG_9081.webp",
+        "width": 5452,
+        "height": 3822
+      }
+    ],
+    "city": "Washington, D.C."
+  }
+]

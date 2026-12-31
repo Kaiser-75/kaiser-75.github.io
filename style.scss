@@ -1,0 +1,38 @@
+---
+---
+
+body, td, th, tr, p, a, strong, h1, h2, h3 {
+  font-family: 'Lato', Verdana, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+a {
+  color: #1772d0;
+  text-decoration: none;
+}
+
+a:focus, a:hover {
+  color: #f09228;
+}
+
+h1 {
+  margin: 14px 0;
+  text-align: center;
+  font-size: 32px;
+  font-weight: normal;
+}
+
+h2, h3 {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: normal;
+}
+
+h3 {
+  font-weight: 700;
+}

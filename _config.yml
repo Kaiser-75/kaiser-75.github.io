@@ -1,0 +1,27 @@
+name: Kaiser Hamid
+title: "Kaiser Hamid | AI Research at Texas Tech University"
+description: "Kaiser Hamid is a Ph.D. student at Texas Tech University researching multimodal learning, embodied AI, video understanding, and world-action models."
+url: "https://kaiser-75.github.io"
+baseurl: ""
+avatar: images/profile.webp
+
+# The papers are entries on the homepage, without individual pages.
+collections:
+  research:
+    output: false
+
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+sass:
+  style: :compressed
+
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - LICENSE
+  - README.md
+  - Gemfile
+  - Gemfile.lock

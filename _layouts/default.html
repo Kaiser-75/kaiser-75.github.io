@@ -1,0 +1,916 @@
+<!DOCTYPE HTML>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="google-site-verification" content="8ckF1aXjYhVJ8yUMCvagvbw1KCbrX_p2kt5Lwh8vM-I" />
+  <title>{{ site.title | escape }}</title>
+  <link rel="icon" type="image/x-icon" href="{{ site.baseurl }}/favicon.ico?v=globe-1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="{{ site.baseurl }}/globe.svg?v=1">
+
+  <meta name="author" content="{{ site.name | escape }}">
+  <meta name="description" content="{{ site.description | escape }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link
+    rel="stylesheet"
+    type="text/css"
+    href="{{ site.baseurl }}/style.css">
+  <script src="{{ site.baseurl }}/previews/papers.js" defer></script>
+
+  {% assign home = '/' | absolute_url %}
+  {% assign portrait = site.avatar | absolute_url %}
+  <link rel="canonical" href="{{ home }}">
+  <meta property="og:site_name" content="{{ site.name | escape }}">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{ site.title | escape }}">
+  <meta property="og:description" content="{{ site.description | escape }}">
+  <meta property="og:url" content="{{ home }}">
+  <meta property="og:image" content="{{ portrait }}">
+  <meta property="og:image:alt" content="{{ site.name | escape }}">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "{{ home }}#website",
+        "url": {{ home | jsonify }},
+        "name": {{ site.name | jsonify }},
+        "author": { "@id": "{{ home }}#kaiser-hamid" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "{{ home }}#profile",
+        "url": {{ home | jsonify }},
+        "name": {{ site.title | jsonify }},
+        "description": {{ site.description | jsonify }},
+        "isPartOf": { "@id": "{{ home }}#website" },
+        "mainEntity": { "@id": "{{ home }}#kaiser-hamid" }
+      },
+      {
+        "@type": "Person",
+        "@id": "{{ home }}#kaiser-hamid",
+        "name": {{ site.name | jsonify }},
+        "url": {{ home | jsonify }},
+        "image": {{ portrait | jsonify }},
+        "jobTitle": "Graduate Research Assistant",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Texas Tech University",
+          "url": "https://www.ttu.edu/"
+        },
+        "sameAs": [
+          "https://scholar.google.com/citations?user=rMcz-ckAAAAJ",
+          "https://www.linkedin.com/in/kaiser-buet/",
+          "https://github.com/Kaiser-75",
+          "https://x.com/kaiser_hamid_75",
+          "https://www.youtube.com/@kaiserhamid1007"
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link
+    href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic"
+    rel="stylesheet"
+    type="text/css">
+
+  <style>
+
+    .profile-header {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 24px;
+      padding: 2.5%;
+      box-sizing: border-box;
+    }
+
+    .profile-bio {
+      min-width: 0;
+    }
+
+    .availability {
+      text-wrap: pretty;
+    }
+
+    .availability .job-type {
+      white-space: nowrap;
+    }
+
+    .availability strong {
+      color: #314f93;
+    }
+
+    .profile-photo {
+      display: block;
+      width: 100%;
+      max-width: 220px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .profile-photo img {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      object-position: center bottom;
+    }
+
+    @media screen and (max-width: 600px) {
+      .page-layout {
+        table-layout: fixed;
+      }
+
+      .profile-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 24px 12px 12px;
+      }
+
+      .profile-photo {
+        order: -1;
+        width: 160px;
+        height: 160px;
+        max-width: 100%;
+        flex: 0 0 auto;
+      }
+
+      .profile-bio {
+        width: 100%;
+        overflow-wrap: anywhere;
+      }
+
+      .profile-bio h1 {
+        text-align: center;
+      }
+    }
+
+    .publications {
+      width: 100%;
+      table-layout: fixed;
+      border-spacing: 0;
+    }
+
+    .publications td {
+      box-sizing: border-box;
+      padding: 6px 1.2%;
+      vertical-align: middle;
+      overflow-wrap: anywhere;
+    }
+
+    .publications td:first-child {
+      width: 28%;
+    }
+
+    .research-papers {
+      border-spacing: 0 7px;
+    }
+
+    .research-papers tr {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 1px 3px #142c4d12, 0 3px 10px #142c4d0a;
+    }
+
+    .research-papers tr.is-current {
+      background: #fff9df;
+      box-shadow: 0 1px 3px #7a581514, 0 3px 12px #7a581512;
+    }
+
+    .research-papers td:first-child {
+      padding-left: max(10px, 1.6%);
+    }
+
+    .research-papers td:last-child {
+      padding-right: max(10px, 1.6%);
+    }
+
+    .paper-summary {
+      margin: 6px 0 0;
+      color: #303844;
+      line-height: 1.35;
+    }
+
+    @media screen and (max-width: 600px) {
+      .publications td:first-child {
+        width: 25%;
+      }
+    }
+
+    @media screen and (max-width: 496px) {
+      .publications td:first-child {
+        width: 120px;
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      .research-papers tr {
+        display: grid;
+        grid-template-columns: max(100px, 28%) minmax(0, 1fr);
+        align-items: center;
+        column-gap: 10px;
+        padding: 10px;
+      }
+
+      .research-papers tr + tr {
+        margin-top: 7px;
+      }
+
+      .research-papers td:first-child {
+        width: auto;
+        padding: 0;
+      }
+
+      .research-papers td:last-child {
+        display: contents;
+      }
+
+      .paper-summary {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .publication-image {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: 115px;
+      height: auto;
+      margin: auto;
+    }
+
+    .paper-figure {
+      position: relative;
+      margin: 4px 0;
+      padding: 11px 4px 5px;
+      background: #fff;
+      border: 1px solid #e8ecf1;
+      border-radius: 7px;
+    }
+
+    .paper-figure .publication-image {
+      max-height: 104px;
+    }
+
+    .paper-media {
+      position: relative;
+      border-radius: 4px;
+    }
+
+    .paper-media video,
+    .preview-toggle {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+    }
+
+    .paper-media video {
+      background: #fff;
+      object-fit: contain;
+      opacity: 0;
+    }
+
+    .paper-media.is-playing video {
+      opacity: 1;
+    }
+
+    .preview-toggle {
+      cursor: pointer;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .preview-toggle:focus-visible {
+      outline: 2px solid #314f93;
+      outline-offset: 3px;
+    }
+
+    .is-current .preview-toggle::after {
+      content: "";
+      position: absolute;
+      right: 3px;
+      bottom: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #152239bf;
+    }
+
+    .is-current .preview-toggle::before {
+      content: "";
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      z-index: 1;
+      border: 4px solid transparent;
+      border-left: 6px solid white;
+      border-right: 0;
+    }
+
+    .is-playing .preview-toggle::before {
+      right: 9px;
+      width: 2px;
+      height: 8px;
+      border: solid white;
+      border-width: 0 2px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .research-papers tr {
+        transition: background-color 160ms, box-shadow 160ms;
+      }
+
+      .paper-media video {
+        transition: opacity 160ms;
+      }
+    }
+
+    .venue-tag {
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+      top: -6px;
+      left: -5px;
+      min-width: 42px;
+      padding: 0 6px;
+      border-radius: 4px;
+      background: #314f93;
+      color: #fff;
+      box-shadow: 0 1px 3px #11254228;
+      font: 700 11px/18px Lato, Arial, sans-serif;
+      letter-spacing: .3px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .venue-tag.preprint {
+      background: #55687d;
+    }
+
+    .venue-tag.transport {
+      background: #0f7069;
+    }
+
+    @media screen and (max-width: 600px) {
+      .venue-tag {
+        top: -5px;
+        left: -3px;
+        min-width: 34px;
+        padding: 0 5px;
+        font-size: 10px;
+        line-height: 16px;
+      }
+    }
+
+    .paper-title {
+      display: block;
+      white-space: pre-line;
+    }
+
+    @media screen and (min-width: 601px) {
+      .paper-title {
+        font-size: 15px;
+      }
+    }
+
+    .paper-authors sup {
+      font-size: 0.9em;
+      vertical-align: 0.2em;
+      line-height: 0;
+    }
+
+    .paper-venue strong {
+      white-space: nowrap;
+    }
+
+    .research-note {
+      margin: 4px 0 0;
+      text-wrap: balance;
+    }
+
+    .academic-list {
+      margin: 24px 2.5% 0;
+      scroll-margin-top: 20px;
+      line-height: 1.4;
+    }
+
+    .academic-list dl {
+      margin: 2px 0 0;
+    }
+
+    .academic-list dl > div {
+      display: grid;
+      grid-template-columns: 4ch minmax(0, 1fr);
+      gap: 4px 18px;
+      padding: 10px 0;
+    }
+
+    .academic-list dl > div + div {
+      border-top: 1px solid #e6ebf1;
+    }
+
+    .academic-list dt {
+      color: #385789;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .academic-list dd {
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    .academic-list p {
+      margin: 2px 0 0;
+      color: #46566a;
+    }
+
+    .academic-list .keep-together {
+      white-space: nowrap;
+    }
+
+    #service dl > div {
+      grid-template-columns: 145px minmax(0, 1fr);
+    }
+
+    #service ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    #service li + li {
+      margin-top: 4px;
+    }
+
+    #service .conference-list {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    #service .conference-list li + li {
+      margin: 0;
+    }
+
+    .conference-list li + li::before {
+      content: "·";
+      margin: 0 9px;
+      color: #78879a;
+    }
+
+    @media screen and (max-width: 600px) {
+      .academic-list dl > div {
+        column-gap: 12px;
+      }
+
+      #service dl > div {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-credit {
+      text-align: center;
+      font-size: small;
+      margin: 10px 0 20px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <table
+    class="page-layout"
+    style="
+      width:100%;
+      max-width:800px;
+      border:0px;
+      border-spacing:0px;
+      border-collapse:separate;
+      margin-right:auto;
+      margin-left:auto;
+    ">
+
+    <tr style="padding:0px">
+
+      <td style="padding:0px">
+
+        <div class="profile-header">
+
+          <div class="profile-bio">
+            <h1>
+              {{ site.name | escape }}
+            </h1>
+
+            <p>
+              I am a Ph.D. student at <a href="https://www.ttu.edu/">Texas Tech University</a>
+              and a graduate research assistant in the
+              <a href="https://www.hiacelab.com/">HiACE Lab</a>,
+              advised by <a href="https://scholar.google.com/citations?user=w6e-GSgAAAAJ&amp;hl=zh-TW">Dr. Nade Liang</a>.
+              I am also pursuing an M.S. in Electrical &amp; Computer Engineering at Texas Tech.
+              I earned my B.Sc. from
+              <a href="https://www.buet.ac.bd/">Bangladesh University of Engineering &amp; Technology (BUET)</a>.
+            </p>
+
+            <p>
+              My research centers on multimodal learning and embodied AI, with a focus on
+              <a href="https://kaiser-75.github.io/core/">video understanding</a>,
+              <a href="https://icrdrive.github.io/">vision-language-action models</a> (VLAs), and
+              <a href="https://kaiser-75.github.io/wamlink.github.io/">world-action models</a> (WAMs).
+              I develop models that connect visual understanding, future prediction, and action planning.
+              I am particularly interested in how embodied agents can learn predictive representations
+              of the physical world and leverage them for reasoning, planning, and
+              <a href="https://kaiser-75.github.io/physlimits.github.io/">adaptation</a>.
+            </p>
+
+            <p class="availability">
+              I am open to <strong>Summer 2027 research internships</strong> and
+              <strong><span class="job-type">full-time</span> positions starting in&nbsp;2028</strong>.
+            </p>
+
+            <p style="text-align:center">
+
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://drive.google.com/file/d/10IYaedNfHUWnOONNErK2rwgceryQ40oo/view?usp=sharing">
+                CV
+              </a>
+
+              &nbsp;/&nbsp;
+
+              <a href="mailto:kaiserhamid.munna@ttu.edu">
+                Email
+              </a>
+
+              &nbsp;/&nbsp;
+
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://scholar.google.com/citations?user=rMcz-ckAAAAJ&amp;hl=en">
+                Google Scholar
+              </a>
+
+              &nbsp;/&nbsp;
+
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://www.linkedin.com/in/kaiser-buet/">
+                LinkedIn
+              </a>
+
+              &nbsp;/&nbsp;
+
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://x.com/kaiser_hamid_75">
+                X
+              </a>
+
+              &nbsp;/&nbsp;
+
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://github.com/kaiser-75">
+                GitHub
+              </a>
+
+              &nbsp;/&nbsp;
+
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://www.youtube.com/@kaiserhamid1007">
+                YouTube
+              </a>
+
+              &nbsp;/&nbsp;
+
+              <a href="{{ site.baseurl }}/gallery/">
+                Gallery
+              </a>
+
+            </p>
+
+          </div>
+
+          <div class="profile-photo">
+            <img
+              alt="Kaiser Hamid profile photo"
+              src="{{ site.baseurl }}/{{ site.avatar }}?v=campus-00c8278"
+              width="1104" height="1104" fetchpriority="high">
+          </div>
+
+        </div>
+
+        <table
+          style="
+            width:100%;
+            border:0px;
+            border-spacing:0px;
+            border-collapse:separate;
+            margin-right:auto;
+            margin-left:auto;
+          ">
+
+          <tr>
+
+            <td style="padding:1% 2.5%;width:100%;vertical-align:middle">
+
+              <h2>Research</h2>
+              <p class="research-note">(* indicates equal contribution, † indicates equal advising)</p>
+
+            </td>
+
+          </tr>
+
+        </table>
+
+        <table class="publications research-papers">
+
+          {% comment %}Keep FSDAM immediately before ICR-Drive without changing publication dates.{% endcomment %}
+          {% assign papers = site.research | sort: "date" | reverse %}
+          {% assign fsdam = papers | where: "slug", "fsdam" %}
+          {% assign icr_drive = papers | where: "slug", "irc-drive" %}
+          {% if fsdam.size == 1 and icr_drive.size == 1 %}
+            {% assign ordered = "" | split: "," %}
+            {% for paper in papers %}
+              {% if paper.slug == "irc-drive" %}
+                {% assign ordered = ordered | concat: fsdam %}
+              {% endif %}
+              {% unless paper.slug == "fsdam" %}
+                {% assign ordered = ordered | push: paper %}
+              {% endunless %}
+            {% endfor %}
+            {% assign papers = ordered %}
+          {% endif %}
+
+          {% for post in papers %}
+
+          <tr>
+
+            <td>
+
+              {% if post.image %}
+
+              {% assign badge = "" %}
+              {% assign badge_type = "vision" %}
+              {% assign venue = post.venue | split: " " | first %}
+              {% if venue == "CVPR" or venue == "WACV" %}
+                {% assign badge = venue %}
+              {% elsif post.venue contains "IEEE ITSC" %}
+                {% assign badge = "IEEE ITSC" %}
+                {% assign badge_type = "transport" %}
+              {% elsif post.venue contains "IET Intelligent Transport Systems" %}
+                {% assign badge = "IET ITS" %}
+                {% assign badge_type = "transport" %}
+              {% elsif post.venue == "Preprint" %}
+                {% if post.arxiv_pending or post.arxiv contains "arxiv.org/abs/" %}
+                  {% assign badge = "arXiv" %}
+                  {% assign badge_type = "preprint" %}
+                {% endif %}
+              {% endif %}
+              {% if badge != "" %}
+              <div class="paper-figure">
+                <span class="venue-tag {{ badge_type }}"{% if badge == "arXiv" and post.arxiv == nil %} title="Coming soon on arXiv"{% endif %}>{{ badge }}</span>
+              {% endif %}
+              {% if post.preview %}
+              <div class="paper-media" data-preview="{{ site.baseurl }}/previews/{{ post.preview | escape }}">
+              {% endif %}
+              <img
+                src="{{ post.thumbnail.src | default: post.image }}"
+                {% if post.thumbnail %}width="{{ post.thumbnail.width }}" height="{{ post.thumbnail.height }}"{% endif %}
+                alt="{{ post.title | escape }}"
+                loading="lazy" decoding="async"
+                class="publication-image">
+              {% if post.preview %}
+              </div>
+              {% endif %}
+              {% if badge != "" %}
+              </div>
+              {% endif %}
+
+              {% endif %}
+
+            </td>
+
+            <td>
+
+              <div class="paper-details">
+                <h3 class="paper-title">{{ post.title }}</h3>
+
+                <div class="paper-authors">
+                  {{ post.authors }}
+                </div>
+
+                {% if post.venue %}
+
+                <div class="paper-venue">
+                  {% if post.venue_full %}
+                    <em>{{ post.venue_full | escape }}</em> <strong>({{ post.venue | escape }})</strong>
+                  {% else %}
+                    <em>{{ post.venue | escape }}</em>
+                  {% endif %}
+                </div>
+
+                {% endif %}
+
+                <div class="paper-links">
+
+                  {% if post.arxiv %}
+                  <a href="{{ post.arxiv }}">paper</a>
+                  {% endif %}
+
+                  {% if post.video %}
+
+                    {% if post.arxiv %}
+                    /
+                    {% endif %}
+
+                  <a href="{{ post.video }}">video</a>
+
+                  {% endif %}
+
+                  {% if post.code %}
+
+                    {% if post.arxiv or post.video %}
+                    /
+                    {% endif %}
+
+                  <a href="{{ post.code }}">project page</a>
+
+                  {% endif %}
+
+                  {% if post.website %}
+
+                    {% if post.arxiv or post.video or post.code %}
+                    /
+                    {% endif %}
+
+                  <a href="{{ post.website }}">website</a>
+
+                  {% endif %}
+
+                  {% if post.poster %}
+
+                    {% if post.arxiv or post.video or post.code or post.website %}
+                    /
+                    {% endif %}
+
+                  <a href="{{ post.poster }}">poster</a>
+
+                  {% endif %}
+
+                  {% if post.models %}
+
+                    {% if post.arxiv or post.video or post.code or post.website or post.poster %}
+                    /
+                    {% endif %}
+
+                  <a href="{{ post.models }}">models</a>
+
+                  {% endif %}
+
+                  {% if post.thread %}
+
+                    {% if post.arxiv or post.video or post.code or post.website or post.poster or post.models %}
+                    /
+                    {% endif %}
+
+                  <a href="{{ post.thread }}">thread</a>
+
+                  {% endif %}
+
+                </div>
+              </div>
+
+              {% assign summary = post.excerpt | strip_html | strip %}
+              {% if post.venue != "Coming soon" and summary != "" %}
+              <p class="paper-summary">{{ summary }}</p>
+              {% endif %}
+
+            </td>
+
+          </tr>
+
+          {% endfor %}
+
+        </table>
+
+        <section class="academic-list" id="awards" aria-labelledby="awards-title">
+          <h2 id="awards-title">Selected Grants &amp; Awards</h2>
+          <dl>
+            <div>
+              <dt><time datetime="2026">2026</time></dt>
+              <dd>
+                <strong>TACC Lonestar6 Research Computing Allocation</strong>
+                <p>50,000 service units for video-language modeling and world-action learning in autonomous driving.</p>
+              </dd>
+            </div>
+            <div>
+              <dt><time datetime="2025">2025</time></dt>
+              <dd>
+                <strong>HFES Augmented Cognition Technical Group Student Research Grant Award</strong>
+                <p>Research on cognitive performance and <span class="keep-together">human–automation</span> interaction.</p>
+              </dd>
+            </div>
+            <div>
+              <dt><time datetime="2024">2024</time></dt>
+              <dd>
+                <strong>Center for Applied Social Research Grant</strong>
+                <p>$2,500 to investigate the reliability of Google Location History for travel behavior research.</p>
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="academic-list" id="service" aria-labelledby="service-title">
+          <h2 id="service-title">Professional Service</h2>
+          <dl>
+            <div>
+              <dt>Conference Reviewer</dt>
+              <dd>
+                <ul class="conference-list">
+                  <li>CVPR</li>
+                  <li>WACV</li>
+                  <li>TRB</li>
+                  <li>HFES</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>Journal Reviewer</dt>
+              <dd>
+                <ul>
+                  <li>IEEE Transactions on Automation Science and <span class="keep-together">Engineering <strong>(T-ASE)</strong></span></li>
+                  <li>IEEE Transactions on Vehicular <span class="keep-together">Technology <strong>(TVT)</strong></span></li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <br>
+
+        <table
+          style="
+            width:100%;
+            border:0px;
+            border-spacing:0px;
+            border-collapse:separate;
+            margin-right:auto;
+            margin-left:auto;
+          ">
+
+          <tr>
+
+            <td style="padding:0px">
+
+              <p class="footer-credit">
+
+                Source code from
+
+                <a
+                  style="font-size:small;"
+                  href="https://jonbarron.info">
+                  Jon Barron's website
+                </a>
+
+              </p>
+
+            </td>
+
+          </tr>
+
+        </table>
+
+      </td>
+
+    </tr>
+
+  </table>
+
+</body>
+
+</html>
